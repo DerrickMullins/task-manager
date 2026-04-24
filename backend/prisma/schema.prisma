@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Employee {
+  id         String @id @default(uuid())
+  firstName  String
+  lastName   String
+  email      String   @unique
+  role       String
+  department String
+  createdAt  DateTime @default(now())
+  assignedSubtasks Subtask[]
+  tasks      Task[]
+}
+
+model Task {
+  id          String @id @default(uuid())
+  title       String
+  description String?
+  status      String
+  priority    String
+  startDate   DateTime?
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+
+  employeeId  String
+  employee    Employee  @relation(fields: [employeeId], references: [id])
+
+  subtasks    Subtask[]
+}
+
+model Subtask {
+  id         String      @id @default(uuid())
+  title      String
+  completed  Boolean  @default(false)
+  startDate  DateTime?
+  endDate    DateTime?
+
+  taskId     String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  assigneeId String?
+  assignee   Employee? @relation(fields: [assigneeId], references: [id])
+}
