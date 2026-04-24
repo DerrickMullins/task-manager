@@ -166,3 +166,14 @@ npm install
 npm run dev
 ```
 🌐 App runs at: http://localhost:5173/
+
+# 🐳 Docker Setup (Recommended)
+
+This is the easiest way to run the entire project.
+
+## 🚀 Start the app
+
+From the project root:
+
+```bash
+docker compose up --build
